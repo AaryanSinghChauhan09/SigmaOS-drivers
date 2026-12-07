@@ -37,8 +37,12 @@ pub enum DeviceState {
 impl Device {
     pub fn new(id: impl Into<String>, name: impl Into<String>, path: impl Into<String>) -> Self {
         Self {
-            id: id.into(), name: name.into(), path: path.into(),
-            compatible: Vec::new(), driver: None, state: DeviceState::Discovered,
+            id: id.into(),
+            name: name.into(),
+            path: path.into(),
+            compatible: Vec::new(),
+            driver: None,
+            state: DeviceState::Discovered,
             resources: std::collections::BTreeMap::new(),
         }
     }

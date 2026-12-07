@@ -40,6 +40,8 @@ pub trait Driver {
     /// Whether this driver claims `dev` (compatible-string match).
     fn matches(&self, dev: &Device) -> bool {
         let compat = self.compatible();
-        dev.compatible.iter().any(|dc| compat.contains(&dc.as_str()))
+        dev.compatible
+            .iter()
+            .any(|dc| compat.contains(&dc.as_str()))
     }
 }
