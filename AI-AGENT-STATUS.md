@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 5 source file(s), ~435 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** Don't auto-rebind unbound devices; fail unbind on unknown driver (2026-12-09)
-- **Working tree:** clean
+- **Last commit:** docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules) (2026-12-09)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
