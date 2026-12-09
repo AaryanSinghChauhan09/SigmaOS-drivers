@@ -8,16 +8,16 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-drivers
 - **Description:** Detect & install proprietary drivers
-- **Implementation:** Rust crate — 5 source file(s), ~419 LOC
+- **Implementation:** Rust crate — 5 source file(s), ~435 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules) (2026-12-09)
+- **Last commit:** Don't auto-rebind unbound devices; fail unbind on unknown driver (2026-12-09)
 - **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-drivers.git
-- **Unpushed commits:** 7
+- **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** block-drivers, display-fallback-drivers, serial-console-drivers
