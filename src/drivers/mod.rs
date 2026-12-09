@@ -129,6 +129,20 @@ mod tests {
     }
 
     #[test]
+    fn unbound_device_does_not_auto_rebind() {
+        let mut m = DriverManager::new();
+        m.register_driver(Box::new(VirtioNet));
+        m.add_device(Device::new("d", "eth", "pci:x").with_compatible(&["virtio,net-pci"]));
+        m.probe_all();
+        m.unbind("d").unwrap();
+        // A subsequent probe cycle must NOT silently re-attach the device.
+        let (bound, _) = m.probe_all();
+        assert_eq!(bound, 0);
+        assert_eq!(m.device("d").unwrap().state, DeviceState::Inactive);
+        assert!(m.device("d").unwrap().driver.is_none());
+    }
+
+    #[test]
     fn device_tree_lists() {
         let mut m = DriverManager::new();
         m.register_driver(Box::new(VirtioNet));

@@ -56,12 +56,15 @@ impl DriverManager {
         let mut failed = 0;
         let ids: Vec<String> = self.devices.keys().cloned().collect();
         for id in ids {
-            let already = self
+            // Only probe devices that have never bound or whose last
+            // probe failed. Active devices stay bound; Inactive devices
+            // were explicitly unbound and must not auto-rebind.
+            let probeable = self
                 .devices
                 .get(&id)
-                .map(|d| d.state == DeviceState::Active)
-                .unwrap_or(true);
-            if already {
+                .map(|d| matches!(d.state, DeviceState::Discovered | DeviceState::Failed))
+                .unwrap_or(false);
+            if !probeable {
                 continue;
             }
             let dev = match self.devices.get(&id) {
@@ -105,14 +108,13 @@ impl DriverManager {
             .cloned()
             .ok_or(DriverError::Unsupported)?;
         let driver_name = dev.driver.clone().ok_or(DriverError::Unsupported)?;
-        if let Some(idx) = self
+        let idx = self
             .drivers
             .iter()
             .position(|r| r.driver.name() == driver_name)
-        {
-            self.drivers[idx].driver.remove(&dev)?;
-            self.drivers[idx].bound.retain(|b| b != id);
-        }
+            .ok_or(DriverError::Unsupported)?;
+        self.drivers[idx].driver.remove(&dev)?;
+        self.drivers[idx].bound.retain(|b| b != id);
         if let Some(d) = self.devices.get_mut(id) {
             d.state = DeviceState::Inactive;
             d.driver = None;
