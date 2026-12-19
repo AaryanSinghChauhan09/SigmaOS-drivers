@@ -1,6 +1,6 @@
 ---
 name: sigmaos-drivers-maintenance
-description: Maintain SigmaOS-drivers (system): Detect & install proprietary drivers
+description: "Maintain SigmaOS-drivers (system): Detect & install proprietary drivers"
 ---
 
 # SigmaOS-drivers Maintenance & Parity Skill
