@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-drivers` code, tests, manifests, or d
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 1 |
 | **Provides** | "block-drivers", "display-fallback-drivers", "serial-console-drivers" |
 | **Depends on** | "SigmaOS-system" |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** cargo test --offline: 5 tests pass; real driver core — Device model, Driver trait w/ compatible matching, DriverManager probe/bind/unbind + sysfs device tree
+- **Next Milestone:** Hardware and runtime integration
+- **CI Workflows:** ci.yml, repository-hygiene.yml, rust-validation.yml
+- **Git State:** `main` @ cfa1dc8; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
