@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** `block-drivers`, `display-fallback-drivers`, `serial-console-drivers`
+- **Provides:** block-drivers, display-fallback-drivers, serial-console-drivers
 - **Depends on:** SigmaOS-system
 
 ## What's next
