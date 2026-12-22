@@ -4,7 +4,7 @@ Detect & install proprietary drivers
 
 ## Component contract
 
-- **Provides:** block-drivers, display-fallback-drivers, serial-console-drivers
+- **Provides:** `block-drivers`, `display-fallback-drivers`, `serial-console-drivers`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
