@@ -4,6 +4,7 @@ tier = 1
 stability = "beta"
 language = "rust"
 description = "Detect & install proprietary drivers"
+license = "GPL-3.0-or-later"
 upstream = ["https://github.com/torvalds/linux/tree/master/drivers"]
 
 [contract]
